@@ -3,10 +3,15 @@ import apiClient from './client'
 
 export const getProducts = async (limit = 12, skip = 0) => {
   const { data } = await apiClient.get('/products', {
-    params: { limit, skip },
+    params: { limit: 0 },
   })
 
-  return data
+  const reversedProducts = [...data.products].reverse()
+
+  return {
+    ...data,
+    products: reversedProducts.slice(skip, skip + limit),
+  }
 }
 
 export const getCategories = async () => {
