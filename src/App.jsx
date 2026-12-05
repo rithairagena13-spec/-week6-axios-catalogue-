@@ -1,6 +1,8 @@
 
+import { useState } from 'react'
 import useProducts from './hooks/useProducts'
 import ProductCard from './components/ProductCard'
+import ProductDialog from './components/ProductDialog'
 import LoadingSkeleton from './components/LoadingSkeleton'
 import ErrorMessage from './components/ErrorMessage'
 
@@ -19,6 +21,8 @@ export default function App() {
     loadProducts,
   } = useProducts()
 
+  const [selectedProductId, setSelectedProductId] = useState(null)
+
   return (
     <main className="min-h-screen bg-[#F7F3EE] text-[#302833]">
       <nav className="bg-[#35263D] text-white shadow-lg">
@@ -34,7 +38,6 @@ export default function App() {
               </p>
             </div>
           </div>
-
           <span className="hidden sm:block text-sm text-[#D8CDD9]">
             Discover something exceptional.
           </span>
@@ -46,11 +49,9 @@ export default function App() {
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#B7654B]">
             The ShopSpace collection
           </p>
-
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight mt-3 text-[#35263D]">
             Find your next favorite.
           </h2>
-
           <p className="text-[#8A817C] mt-4 max-w-xl leading-relaxed">
             Explore a carefully presented collection of products selected
             for your everyday lifestyle.
@@ -101,7 +102,6 @@ export default function App() {
               Discover products worth adding to your collection.
             </p>
           </div>
-
           <span className="text-sm text-[#8A817C]">
             {products.length} of {total} products loaded
           </span>
@@ -123,7 +123,7 @@ export default function App() {
                     <ProductCard
                       key={product.id}
                       product={product}
-                      onClick={() => {}}
+                      onClick={() => setSelectedProductId(product.id)}
                     />
                   ))}
             </div>
@@ -159,6 +159,11 @@ export default function App() {
           <p>Thoughtfully curated. Simply yours.</p>
         </div>
       </footer>
+
+      <ProductDialog
+        productId={selectedProductId}
+        onClose={() => setSelectedProductId(null)}
+      />
     </main>
   )
 }

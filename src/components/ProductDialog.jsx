@@ -5,22 +5,25 @@ import { getProduct } from '../api/products'
 export default function ProductDialog({ productId, onClose }) {
   const dialogRef = useRef(null)
   const [product, setProduct] = useState(null)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(Boolean(productId))
   const [error, setError] = useState('')
 
   useEffect(() => {
     if (!productId) return
 
     let cancelled = false
+    const dialog = dialogRef.current
 
-    dialogRef.current?.showModal()
+    dialog?.showModal()
 
     getProduct(productId)
       .then(data => {
         if (!cancelled) setProduct(data)
       })
       .catch(() => {
-        if (!cancelled) setError('Unable to load product details.')
+        if (!cancelled) {
+          setError('Unable to load product details.')
+        }
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
@@ -28,7 +31,10 @@ export default function ProductDialog({ productId, onClose }) {
 
     return () => {
       cancelled = true
-      if (dialogRef.current?.open) dialogRef.current.close()
+
+      if (dialog?.open) {
+        dialog.close()
+      }
     }
   }, [productId])
 
@@ -98,15 +104,24 @@ export default function ProductDialog({ productId, onClose }) {
 
                 <div className="border-t border-[#E7DED6] mt-6 pt-5 space-y-3 text-sm">
                   <p className="text-[#8A817C]">
-                    Brand: <span className="font-semibold text-[#35263D]">{product.brand || 'Not specified'}</span>
+                    Brand:{' '}
+                    <span className="font-semibold text-[#35263D]">
+                      {product.brand || 'Not specified'}
+                    </span>
                   </p>
 
                   <p className="text-[#8A817C]">
-                    Rating: <span className="font-semibold text-[#B7654B]">★ {product.rating}</span>
+                    Rating:{' '}
+                    <span className="font-semibold text-[#B7654B]">
+                      ★ {product.rating}
+                    </span>
                   </p>
 
                   <p className="text-[#8A817C]">
-                    Stock: <span className="font-semibold text-[#35263D]">{product.stock} available</span>
+                    Stock:{' '}
+                    <span className="font-semibold text-[#35263D]">
+                      {product.stock} available
+                    </span>
                   </p>
                 </div>
               </div>
